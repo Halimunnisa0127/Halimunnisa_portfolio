@@ -10,9 +10,9 @@ export const Bio = {
     "Frontend Developer"
   ],
   description:
-    "Full-Stack MERN Developer with 2 years of professional experience building, testing, securing, and deploying production web applications. I specialize in React.js, Node.js, Express.js, and MongoDB, with hands-on experience in REST APIs, authentication, integrations, Redis, Docker, CI/CD, and AI-powered applications. I also built and led DeployX, a GitHub-to-production deployment platform with asynchronous job processing, secure webhooks, Dockerized builds, and AI-assisted diagnostics.",
+    "Full-Stack MERN Developer with 1 year of professional experience building, testing, securing, and deploying production web applications. I specialize in React.js, Node.js, Express.js, and MongoDB, with hands-on experience in REST APIs, authentication, integrations, Redis, Docker, CI/CD, and AI-powered applications. I also built and led DeployX, a GitHub-to-production deployment platform with asynchronous job processing, secure webhooks, Dockerized builds, and AI-assisted diagnostics.",
 
-  resume:"https://drive.google.com/file/d/1rAffydhBtVqxhl80om6ySatW8E2SS08n/view?usp=sharing",
+  resume:"https://drive.google.com/file/d/1LCfMKxWmd8W0TSXaHjwChqh38KZkbIsN/view?usp=drive_link",
   linkedin: "https://www.linkedin.com/in/halimunnisa-shaik-dev",
   github: "https://github.com/Halimunnisa0127",
   Github: "https://github.com/Halimunnisa0127",
