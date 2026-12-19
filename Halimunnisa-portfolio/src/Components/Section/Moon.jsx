@@ -25,12 +25,13 @@ const pulseGlow = keyframes`
 
 const MoonContainer = styled.div`
   position: relative;
+  z-index: 1;
   width: 176px;
   height: 176px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 40px auto;
+  margin: 20px auto;
 `;
 
 const Glow = styled.div`

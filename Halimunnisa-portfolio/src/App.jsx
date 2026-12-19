@@ -52,9 +52,9 @@ function App() {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              padding: "40px 0",
+              padding: "16px 0",
               position: "relative",
-              zIndex: 10,
+              zIndex: 1,
             }}
           >
             <Moon />
