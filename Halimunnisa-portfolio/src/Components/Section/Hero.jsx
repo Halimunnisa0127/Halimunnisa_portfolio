@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import styled, { keyframes } from "styled-components";
 import { Bio } from "../../data/constants";
 import Typewriter from "typewriter-effect";
+import { Briefcase, Code2, MapPin, Rocket, ArrowRight } from "lucide-react";
 import HeroBgAnimation from "../HeroBgAnimation";
 import { motion } from "framer-motion";
 import {
@@ -143,14 +144,170 @@ const HeroRightContainer = styled.div`
   width: 40%;
   order: 2;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   position: relative;
   
   @media (max-width: 960px) {
     width: 100%;
-    order: 1;
-    margin-bottom: 40px;
+    order: 2;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+`;
+
+const SnapshotCard = styled(motion.div)`
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: radial-gradient(
+      120% 120% at 0% 0%,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0.02) 80%
+    ),
+    rgba(17, 25, 40, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  text-align: left;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      #6e8efb,
+      #a777e3 35%,
+      #22d3ee 70%,
+      #60a5fa
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    padding: 18px;
+    gap: 14px;
+  }
+`;
+
+const SnapshotTop = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+`;
+
+const StatusBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 5px 11px;
+  border-radius: 999px;
+`;
+
+const StatusDot = styled.span`
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+`;
+
+const LocationText = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
+const StatsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+`;
+
+const StatTile = styled.div`
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+const StatValue = styled.div`
+  font-size: 15px;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text_primary};
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+const StatLabel = styled.div`
+  font-size: 11.5px;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
+const StackRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+`;
+
+const StackPill = styled.span`
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #e9d5ff;
+  background: rgba(133, 76, 230, 0.16);
+  border: 1px solid rgba(133, 76, 230, 0.35);
+  padding: 4px 9px;
+  border-radius: 999px;
+`;
+
+const SnapshotLinks = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+`;
+
+const SnapshotLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c4b5fd;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: #22d3ee;
+    transform: translateX(2px);
   }
 `;
 
@@ -436,6 +593,7 @@ const Hero = () => {
               <ResumeButton 
                 href={Bio.resume} 
                 target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 initial={{ opacity: 0, y: 20 }}
@@ -445,6 +603,79 @@ const Hero = () => {
                 Check Resume
               </ResumeButton>
             </HeroLeftContainer>
+
+            <HeroRightContainer>
+              <SnapshotCard
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.35 }}
+              >
+                <SnapshotTop>
+                  <StatusBadge>
+                    <StatusDot aria-hidden="true" />
+                    MERN Stack Developer
+                  </StatusBadge>
+                  <LocationText>
+                    <MapPin size={13} />
+                    Hyderabad, India
+                  </LocationText>
+                </SnapshotTop>
+
+                <StatsGrid>
+                  <StatTile>
+                    <StatValue>
+                      <Briefcase size={15} color="#a777e3" />
+                      1+ Year
+                    </StatValue>
+                    <StatLabel>Full-Time Experience</StatLabel>
+                  </StatTile>
+                  <StatTile>
+                    <StatValue>
+                      <Code2 size={15} color="#22d3ee" />
+                      B Cube Infotech
+                    </StatValue>
+                    <StatLabel>Junior MERN Developer</StatLabel>
+                  </StatTile>
+                  <StatTile>
+                    <StatValue>
+                      <Rocket size={15} color="#60a5fa" />
+                      DeployX
+                    </StatValue>
+                    <StatLabel>Docker + Redis + AI</StatLabel>
+                  </StatTile>
+                  <StatTile>
+                    <StatValue>
+                      <Code2 size={15} color="#c4b5fd" />
+                      2+ Client Apps
+                    </StatValue>
+                    <StatLabel>Blum & Venus Infra</StatLabel>
+                  </StatTile>
+                </StatsGrid>
+
+                <StackRow>
+                  {[
+                    "React.js",
+                    "TypeScript",
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "Redis",
+                    "Docker",
+                  ].map((tech) => (
+                    <StackPill key={tech}>{tech}</StackPill>
+                  ))}
+                </StackRow>
+
+                <SnapshotLinks>
+                  <SnapshotLink href="#Experience">
+                    View Experience <ArrowRight size={14} />
+                  </SnapshotLink>
+                  <SnapshotLink href="#Contact">
+                    Contact Me <ArrowRight size={14} />
+                  </SnapshotLink>
+                </SnapshotLinks>
+              </SnapshotCard>
+            </HeroRightContainer>
           </HeroInnerContainer>
         </motion.div>
 
