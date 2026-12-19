@@ -130,34 +130,35 @@ const ShowMoreButton = styled.button`
   }
 `;
 
+const INITIAL_VISIBLE_PROJECTS = 4;
+
 const Projects = () => {
   const [toggle, setToggle] = useState("all");
-  const [visibleCount, setVisibleCount] = useState(2);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
 
   const filteredProjects =
     toggle === "all"
       ? projects
       : projects.filter((item) => item.category === toggle);
 
-  // Reset to initial 2 projects when category changes
+  // Reset to initial projects when category changes
   useEffect(() => {
-    setVisibleCount(2);
+    setVisibleCount(INITIAL_VISIBLE_PROJECTS);
   }, [toggle]);
 
   const isAllShown = visibleCount >= filteredProjects.length;
 
   const handleToggleCount = () => {
     if (isAllShown) {
-      // Reset back to showing initial 2 projects
-      setVisibleCount(2);
-      // Optional smooth scroll back to projects section top
+      setVisibleCount(INITIAL_VISIBLE_PROJECTS);
       const projectsSection = document.getElementById("Projects");
       if (projectsSection) {
         projectsSection.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      // Reveal 2 more projects
-      setVisibleCount((prev) => Math.min(prev + 2, filteredProjects.length));
+      setVisibleCount((prev) =>
+        Math.min(prev + INITIAL_VISIBLE_PROJECTS, filteredProjects.length)
+      );
     }
   };
 
@@ -191,9 +192,11 @@ const Projects = () => {
           ))}
         </CardContainer>
 
-        {filteredProjects.length > 2 && (
+        {filteredProjects.length > INITIAL_VISIBLE_PROJECTS && (
           <ShowMoreButton onClick={handleToggleCount}>
-            {isAllShown ? "Show Less" : `Show More (+${Math.min(2, remaining)})`}
+            {isAllShown
+              ? "Show Less"
+              : `Show More (+${Math.min(INITIAL_VISIBLE_PROJECTS, remaining)})`}
           </ShowMoreButton>
         )}
       </Wrapper>

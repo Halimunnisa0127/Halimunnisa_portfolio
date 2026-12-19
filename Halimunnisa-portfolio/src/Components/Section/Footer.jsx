@@ -2,11 +2,10 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { Bio } from "../../data/constants";
 import {
-  FacebookRounded,
-  Instagram,
+  GitHub,
   LinkedIn,
-  Twitter,
   Email,
+  Phone,
   ContentCopy,
 } from "@mui/icons-material";
 
@@ -160,40 +159,73 @@ const CopyButtonContainer = styled.div`
 `;
 
 const Footer = () => {
-  const navItems = ["About", "Skills", "Projects", "Education"];
+  const navItems = [
+    "About",
+    "Skills",
+    "Experience",
+    "Projects",
+    "Education",
+    "Certifications",
+    "Contact",
+  ];
   const socialItems = [
-    { icon: <FacebookRounded />, link: Bio.facebook, label: "Facebook" },
-    { icon: <Twitter />, link: Bio.twitter, label: "Twitter" },
+    { icon: <GitHub />, link: Bio.github, label: "GitHub" },
     { icon: <LinkedIn />, link: Bio.linkedin, label: "LinkedIn" },
-    { icon: <Instagram />, link: Bio.insta, label: "Instagram" },
+    { icon: <Email />, link: `mailto:${Bio.email}`, label: "Email" },
   ];
 
-  const [showTooltip, setShowTooltip] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
 
-  const copyEmailToClipboard = () => {
-    navigator.clipboard.writeText(Bio.email);
-    setShowTooltip(true);
-    setTimeout(() => setShowTooltip(false), 2000);
+  const copyToClipboard = (value, field) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
   };
+
+  const contactMethods = [
+    {
+      key: "email",
+      value: Bio.email,
+      href: `mailto:${Bio.email}`,
+      icon: <Email />,
+      label: "Copy email",
+      copiedText: "Email copied to clipboard!",
+    },
+    {
+      key: "phone",
+      value: Bio.phone,
+      href: `tel:${Bio.phone.replace(/\s+/g, "")}`,
+      icon: <Phone />,
+      label: "Copy phone number",
+      copiedText: "Phone number copied to clipboard!",
+    },
+  ];
 
   return (
     <FooterContainer>
       <FooterWrapper>
         <h1>Contact Me</h1>
-        <Logo>Halimunnsa Shaik</Logo>
-        
-        <EmailContainer>
-          <EmailLink href={`mailto:${Bio.email}`}>
-            <Email />
-            {Bio.email}
-          </EmailLink>
-          <CopyButtonContainer>
-            <CopyButton onClick={copyEmailToClipboard} aria-label="Copy email">
-              <ContentCopy fontSize="small" />
-            </CopyButton>
-            {showTooltip && <Tooltip>Email copied to clipboard!</Tooltip>}
-          </CopyButtonContainer>
-        </EmailContainer>
+        <Logo>Halimunnisa Shaik</Logo>
+
+        {contactMethods.map((item) => (
+          <EmailContainer key={item.key}>
+            <EmailLink href={item.href}>
+              {item.icon}
+              {item.value}
+            </EmailLink>
+            <CopyButtonContainer>
+              <CopyButton
+                onClick={() => copyToClipboard(item.value, item.key)}
+                aria-label={item.label}
+              >
+                <ContentCopy fontSize="small" />
+              </CopyButton>
+              {copiedField === item.key && (
+                <Tooltip>{item.copiedText}</Tooltip>
+              )}
+            </CopyButtonContainer>
+          </EmailContainer>
+        ))}
 
         <Nav>
           {navItems.map((item) => (
@@ -218,7 +250,7 @@ const Footer = () => {
         </SocialMediaIcons>
 
         <Copyright>
-          &copy; {new Date().getFullYear()} Halimunnsa Shaik. All rights reserved.
+          &copy; {new Date().getFullYear()} Halimunnisa Shaik. All rights reserved.
         </Copyright>
       </FooterWrapper>
     </FooterContainer>

@@ -5,7 +5,9 @@ import { BrowserRouter } from "react-router-dom";
 import Hero from "./Components/Section/Hero";
 import Moon from "./Components/Section/Moon";
 import Skills from "./Components/Section/Skills";
+import Experience from "./Components/Section/Experience";
 import Education from "./Components/Section/Education";
+import Certifications from "./Components/Section/Certifications";
 import StartCanvas from "./Components/canvas/Stars";
 import Projects from "./Components/Section/Projects";
 import Contact from "./Components/Section/Contact";
@@ -60,9 +62,11 @@ function App() {
           <Wrapper>
             <Skills />
           </Wrapper>
+          <Experience />
           <Projects />
           <Wrapper>
             <Education />
+            <Certifications />
             <Contact />
           </Wrapper>
           <Footer />

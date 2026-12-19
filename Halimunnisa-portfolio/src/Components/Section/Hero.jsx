@@ -67,18 +67,18 @@ const HeroContainer = styled.div`
   display: flex;
   justify-content: center;
   position: relative;
-  padding: 120px 30px 180px;
+  padding: 60px 24px 120px;
   z-index: 1;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
   align-items: center;
   overflow: hidden;
 
   @media (max-width: 960px) {
-    padding: 100px 16px 150px;
+    padding: 60px 16px 120px;
   }
 
   @media (max-width: 640px) {
-    padding: 80px 16px 120px;
+    padding: 48px 16px 100px;
   }
 
   clip-path: polygon(0 0, 100% 0, 100% 90%, 70% 85%, 0 95%);
@@ -114,7 +114,7 @@ const HeroInnerContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1300px;
+  max-width: 1200px;
   gap: 40px;
 
   @media (max-width: 960px) {
@@ -225,37 +225,38 @@ const Span = styled.div`
 `;
 
 const SubTitle = styled(motion.div)`
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin-bottom: 42px;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  text-align: justify;
+  margin-bottom: 36px;
   color: ${({ theme }) => theme.text_primary + 95};
-  max-width: 90%;
+  max-width: 92%;
 
   @media (max-width: 960px) {
     max-width: 100%;
-    font-size: 1.1rem;
+    text-align: center;
+    font-size: 1.05rem;
   }
 
   @media (max-width: 640px) {
-    font-size: 1rem;
-    line-height: 1.5;
-    margin-bottom: 32px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
   }
 `;
 
 const ResumeButton = styled(motion.a)`
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  width: 100%;
-  max-width: 280px;
+  min-width: 220px;
   text-align: center;
-  padding: 18px 0;
+  padding: 16px 36px;
   background: linear-gradient(225deg, #7e22ce, #3b82f6);
   border-radius: 50px;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: white;
   border: none;
   cursor: pointer;
@@ -289,9 +290,9 @@ const ResumeButton = styled(motion.a)`
   }
 
   @media (max-width: 640px) {
-    padding: 16px 0;
+    padding: 14px 28px;
     font-size: 1rem;
-    max-width: 250px;
+    min-width: 200px;
   }
 `;
 
@@ -378,7 +379,7 @@ const ScrollArrow = styled.div`
 
 const Hero = () => {
   const scrollToSkills = () => {
-    const skillsSection = document.getElementById("skills");
+    const skillsSection = document.getElementById("Skills");
     if (skillsSection) {
       skillsSection.scrollIntoView({ behavior: "smooth" });
     }
@@ -391,7 +392,10 @@ const Hero = () => {
           <HeroBgAnimation />
         </HeroBg>
 
-        <motion.div {...headContainerAnimation}>
+        <motion.div
+          {...headContainerAnimation}
+          style={{ width: "100%", display: "flex", justifyContent: "center" }}
+        >
           <HeroInnerContainer>
             <HeroLeftContainer>
               <motion.div {...headTextAnimation}>

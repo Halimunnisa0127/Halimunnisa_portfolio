@@ -3,7 +3,7 @@ import { Link as LinkR } from "react-router-dom";
 import styled, { useTheme } from "styled-components";
 import { Bio } from "../../data/constants";
 import { MenuRounded } from "@mui/icons-material";
-import { FaGithub, FaLinkedin,FaEnvelope  } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from "react-icons/fa";
 
 const Nav = styled.div`
   background-color: ${({ theme }) => theme.bg};
@@ -29,24 +29,26 @@ const NavbarContainer = styled.div`
 `;
 
 const NavLogo = styled(LinkR)`
-  width: 80%;
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0 6px;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 18px;
   text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
 `;
 
 const NavItems = styled.ul`
-  width: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 0 6px;
+  gap: 22px;
+  padding: 0 12px;
   list-style: none;
 
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 960px) {
     display: none;
   }
 `;
@@ -55,6 +57,7 @@ const NavLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.2s ease-in-out;
   text-decoration: none;
   &:hover {
@@ -63,14 +66,15 @@ const NavLink = styled.a`
 `;
 
 const ButtonContainer = styled.div`
-  width: 80%;
+  width: auto;
+  flex-shrink: 0;
   height: 100%;
   display: flex;
   justify-content: end;
   align-items: center;
   padding: 0 6px;
   gap: 10px;
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 960px) {
     display: none;
   }
 `;
@@ -101,7 +105,7 @@ const MobileIcon = styled.div`
   align-items: center;
   color: ${({ theme }) => theme.text_primary};
   display: none;
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 960px) {
     display: block;
   }
 `;
@@ -141,8 +145,11 @@ const Navbar = () => {
         <NavItems>
           <NavLink href="#About">About</NavLink>
           <NavLink href="#Skills">Skills</NavLink>
+          <NavLink href="#Experience">Experience</NavLink>
           <NavLink href="#Projects">Projects</NavLink>
           <NavLink href="#Education">Education</NavLink>
+          <NavLink href="#Certifications">Certifications</NavLink>
+          <NavLink href="#Contact">Contact</NavLink>
         </NavItems>
 
         {isOpen && (
@@ -153,11 +160,20 @@ const Navbar = () => {
             <NavLink onClick={() => setIsOpen(false)} href="#Skills">
               Skills
             </NavLink>
+            <NavLink onClick={() => setIsOpen(false)} href="#Experience">
+              Experience
+            </NavLink>
             <NavLink onClick={() => setIsOpen(false)} href="#Projects">
               Projects
             </NavLink>
             <NavLink onClick={() => setIsOpen(false)} href="#Education">
               Education
+            </NavLink>
+            <NavLink onClick={() => setIsOpen(false)} href="#Certifications">
+              Certifications
+            </NavLink>
+            <NavLink onClick={() => setIsOpen(false)} href="#Contact">
+              Contact
             </NavLink>
 
             <SocialButton href={Bio.github} target="_blank">
@@ -168,6 +184,9 @@ const Navbar = () => {
             </SocialButton>
             <SocialButton href={`mailto:${Bio.email}`}>
               <FaEnvelope /> Email
+            </SocialButton>
+            <SocialButton href={`tel:${Bio.phone.replace(/\s+/g, "")}`}>
+              <FaPhone /> {Bio.phone}
             </SocialButton>
           </MobileMenu>
         )}
