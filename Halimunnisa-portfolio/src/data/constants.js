@@ -14,7 +14,7 @@ export const Bio = {
   description:
     "MERN Stack Developer with 1+ year of professional experience, designing and delivering scalable, high-performance web applications using React.js, TypeScript, Node.js, Express.js, and MongoDB. Delivers REST APIs, role-based access control (RBAC), multi-level approval workflows, inventory and financial tracking, and third-party integrations. Built deployment automation and AI-powered platforms using Docker, Redis, and LLM APIs.",
 
-  resume:"https://drive.google.com/file/d/1KCWa8kWtZvt54rHahZw-_3ResDtjgT2e/view?usp=drive_link",
+  resume:"https://drive.google.com/file/d/1SQ2TOmDTuTtN96YP30T1fDgzIMdF7YfM/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/halimunnisa-shaik-dev",
   github: "https://github.com/Halimunnisa0127",
   Github: "https://github.com/Halimunnisa0127",
