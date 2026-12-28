@@ -5,14 +5,14 @@ import AdminLogin from "../assets/Admin_login.png";
 export const Bio = {
   name: "Halimunnisa Shaik",
   roles: [
-    "MERN-Stack Developer",
+    "MERN Stack Developer",
     "Full-Stack Developer",
     "Software Engineer",
     "Frontend Developer",
-    "Backend Developer"
+    "Backend Developer",
   ],
   description:
-    "Full-Stack MERN Developer with 1+ year of professional experience building, testing, securing, and deploying production web applications. I specialize in React.js, Node.js, Express.js, and MongoDB, with hands-on experience in REST APIs, authentication, integrations, Redis, Docker, CI/CD, and AI-powered applications. I also built and led DeployX, a GitHub-to-production deployment platform with asynchronous job processing, secure webhooks, Dockerized builds, and AI-assisted diagnostics.",
+    "MERN Stack Developer with 1+ year of professional experience, designing and delivering scalable, high-performance web applications using React.js, TypeScript, Node.js, Express.js, and MongoDB. Delivers REST APIs, role-based access control (RBAC), multi-level approval workflows, inventory and financial tracking, and third-party integrations. Built deployment automation and AI-powered platforms using Docker, Redis, and LLM APIs.",
 
   resume:"https://drive.google.com/file/d/1KCWa8kWtZvt54rHahZw-_3ResDtjgT2e/view?usp=drive_link",
   linkedin: "https://www.linkedin.com/in/halimunnisa-shaik-dev",
@@ -24,154 +24,203 @@ export const Bio = {
 
 export const skills = [
   {
-    title: "Frontend",
+    id: "languages",
+    title: "Languages",
+    filterLabel: "LANGUAGES",
+    code: "CORE_LANGUAGES",
+    icon: "code",
+    description: "Core programming, markup, and styling languages.",
+    status: "Production & Projects",
     skills: [
       {
-        name: "React Js",
-        image:
-          "https://legacy.reactjs.org/logo-og.png",
-      },
-      {
-        name: "Vite",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Vite_Logo_2026.svg/250px-Vite_Logo_2026.svg.png"
-      },
-      {
-        name: "Redux-Toolkit",
-        image:
-          "https://d33wubrfki0l68.cloudfront.net/0834d0215db51e91525a25acf97433051f280f2f/c30f5/img/redux.svg",
-      },
-      {
-        name: "HTML5",
-        image: "https://www.w3.org/html/logo/badge/html5-badge-h-solo.png",
-      },
-      {
-        name: "CSS3",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/6/62/CSS3_logo.svg",
-      },
-      {
-        name: "JavaScript",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+        name: "JavaScript (ES6+)",
+        tag: "Core",
+        detail: "Modern ES6+, async patterns & web foundations",
       },
       {
         name: "TypeScript",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+        tag: "Web Apps",
+        detail: "Scalable typed React & Next.js applications",
       },
       {
-        name: "Bootstrap",
-        image:
-          "https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png",
+        name: "HTML5",
+        tag: "Markup",
+        detail: "Semantic & accessible document structure",
       },
       {
-        name: "Material UI",
-        image: "https://icon.icepanel.io/Technology/svg/Material-UI.svg"
-
-      },
-      {
-        name: "Tailwind Css",
-        image:
-          "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg",
+        name: "CSS3",
+        tag: "Styling",
+        detail: "Responsive layouts, Flexbox, Grid & animations",
       },
     ],
   },
   {
-    title: "Backend",
+    id: "frontend",
+    title: "Frontend",
+    filterLabel: "FRONTEND",
+    code: "CLIENT_APPS",
+    icon: "layout",
+    description: "Single-page interfaces, state persistence, and responsive UI.",
+    status: "Production & Projects",
     skills: [
       {
-        name: "Node Js",
-        image: "https://nodejs.org/static/images/logo.svg",
+        name: "React.js",
+        tag: "Production",
+        detail: "Lazy loading, hooks & modular UI views",
       },
       {
-        name: "Express Js",
-        image: "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg",
+        name: "Next.js",
+        tag: "Framework",
+        detail: "React full-stack & SSR web framework",
       },
       {
-        name: "MySQL",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg",
+        name: "Redux Toolkit",
+        tag: "Production",
+        detail: "Cart state, optimistic UI & multi-step workflows",
       },
       {
-        name: "MongoDB",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg",
+        name: "Tailwind CSS",
+        tag: "Styling",
+        detail: "Utility-first responsive design systems",
       },
       {
-        name: "Redis",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg",
+        name: "Vite",
+        tag: "Build Tool",
+        detail: "Fast HMR dev server & optimized bundling",
+      },
+      {
+        name: "Bootstrap & Material UI",
+        tag: "UI",
+        detail: "Responsive grids & component libraries",
       },
     ],
   },
- {
-  title: "Cloud & DevOps",
-  skills: [
-    {
-      name: "AWS",
-      image:
-        "https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/102017/logo_0.png?17TK91b1B6OvV2MFrCLfukw1c8oEaNr6&itok=vsanFiUj",
-    },
-    {
-      name: "Docker",
-      image:
-        "https://www.svgrepo.com/show/331370/docker.svg",
-    },
-    {
-      name: "Jenkins",
-      image:
-        "https://miro.medium.com/v2/resize:fit:640/format:webp/1*xbczoyccb92qbh8WI0eUSw.png",
-    },
-    {
-      name: "GitHub Actions",
-      image:
-        "https://avatars.githubusercontent.com/u/44036562?s=200&v=4",
-    },
-    {
-      name: "Linux",
-      image:
-        "https://cdn-icons-png.flaticon.com/512/518/518713.png",
-    },
-    {
-      name: "Vercel",
-      image:
-        "https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png",
-    },
-    {
-      name: "Render",
-      image:
-        "https://avatars.githubusercontent.com/u/42658871?s=280&v=4",
-    },
-  ],
-},
-    {
-    title: "Others",
+  {
+    id: "backend",
+    title: "Backend",
+    filterLabel: "BACKEND",
+    code: "SERVER_RUNTIME",
+    icon: "server",
+    description: "REST APIs, role-based access control, and webhook pipelines.",
+    status: "Production & Projects",
     skills: [
       {
-        name: "Git",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+        name: "Node.js",
+        tag: "Production",
+        detail: "Backend services & asynchronous workers",
       },
       {
-        name: "GitHub",
-        image:
-          "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+        name: "Express.js",
+        tag: "Production",
+        detail: "JWT, RBAC, bcrypt & Helmet security",
       },
       {
-        name: "VS Code",
-        image:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/960px-Visual_Studio_Code_1.35_icon.svg.png?_=20210804221519",
+        name: "REST API Development",
+        tag: "APIs",
+        detail: "Validation, CORS & HMAC signature verification",
+      },
+      {
+        name: "Webhooks",
+        tag: "Integrations",
+        detail: "GitHub build triggers & WhatsApp sync",
+      },
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases & Caching",
+    filterLabel: "DATABASES & CACHING",
+    code: "DATA_CACHING",
+    icon: "database",
+    description: "Document storage, relational schemas, and asynchronous queues.",
+    status: "Production & Projects",
+    skills: [
+      {
+        name: "MongoDB",
+        tag: "Production",
+        detail: "Data models, aggregations & ObjectId validation",
+      },
+      {
+        name: "MySQL",
+        tag: "Relational",
+        detail: "Normalized schemas, joins & SQL queries",
+      },
+      {
+        name: "Redis",
+        tag: "Caching",
+        detail: "Caching & BullMQ async build queues",
+      },
+    ],
+  },
+  {
+    id: "devops",
+    title: "DevOps & Cloud",
+    filterLabel: "DEVOPS & CLOUD",
+    code: "INFRA_CLOUD",
+    icon: "cloud",
+    description: "Containerized builds, deployment pipelines, and cloud hosting.",
+    status: "Production & Projects",
+    skills: [
+      {
+        name: "Docker",
+        tag: "Containers",
+        detail: "Non-root builds, 512 MB / 1 vCPU resource caps",
+      },
+      {
+        name: "CI/CD (GitHub Actions & Jenkins)",
+        tag: "Automation",
+        detail: "Automated GitHub-to-prod pipelines & rollbacks",
+      },
+      {
+        name: "AWS (EC2, S3)",
+        tag: "Cloud",
+        detail: "Compute instances & object storage",
+      },
+      {
+        name: "Linux",
+        tag: "OS",
+        detail: "Server administration & container runtime host",
+      },
+      {
+        name: "Vercel & Render",
+        tag: "Hosting",
+        detail: "Production frontend & API deployments",
+      },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Testing and Tools",
+    filterLabel: "TESTING AND TOOLS",
+    code: "QUALITY_WORKFLOW",
+    icon: "wrench",
+    description: "Automated testing, API inspection, and source control.",
+    status: "Production & Projects",
+    skills: [
+      {
+        name: "Jest",
+        tag: "Testing",
+        detail: "Unit & integration test runner",
       },
       {
         name: "Postman",
-        image:
-          "https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg",
+        tag: "API Tools",
+        detail: "REST API request testing & verification",
       },
       {
-        name: "Jest",
-        image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/jest/jest-plain.svg",
+        name: "Git",
+        tag: "VCS",
+        detail: "Branching & source version control",
+      },
+      {
+        name: "GitHub",
+        tag: "Platform",
+        detail: "Repositories, PRs & webhook pipelines",
+      },
+      {
+        name: "VS Code",
+        tag: "IDE",
+        detail: "Primary development & debugging workspace",
       },
     ],
   },

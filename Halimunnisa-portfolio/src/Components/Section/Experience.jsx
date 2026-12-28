@@ -10,7 +10,7 @@ const Container = styled.section`
   position: relative;
   z-index: 1;
   align-items: center;
-  padding: 60px 16px 20px;
+  padding: 64px 16px 40px;
   width: 100%;
   box-sizing: border-box;
 `;
@@ -18,36 +18,32 @@ const Container = styled.section`
 const Wrapper = styled.div`
   position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   flex-direction: column;
   width: 100%;
-  max-width: 1100px;
-  gap: 12px;
+  max-width: 1180px;
+  gap: 10px;
+`;
+
+const Eyebrow = styled.span`
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #22d3ee;
 `;
 
 const Title = styled.h2`
-  font-size: 52px;
+  font-size: 46px;
   text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
+  font-weight: 700;
   color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
-`;
+  margin-bottom: 6px;
 
-const Desc = styled.p`
-  font-size: 18px;
-  text-align: center;
-  max-width: 650px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  margin-bottom: 32px;
   @media (max-width: 768px) {
-    font-size: 16px;
-    margin-bottom: 24px;
+    font-size: 32px;
   }
 `;
 
@@ -55,18 +51,15 @@ const CardList = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 `;
 
 const Experience = () => {
   return (
     <Container id="Experience">
       <Wrapper>
-        <Title>Experience</Title>
-        <Desc>
-          My professional experience building production MERN stack applications
-          and end-to-end client workflows.
-        </Desc>
+        <Eyebrow>· EXPERIENCE ·</Eyebrow>
+        <Title>Professional Experience</Title>
         <CardList>
           {experiences.map((experience) => (
             <ExperienceCard key={experience.id} experience={experience} />

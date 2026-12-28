@@ -1,161 +1,185 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import { Check, Copy, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Bio } from "../../data/constants";
-import {
-  GitHub,
-  LinkedIn,
-  Email,
-  Phone,
-  ContentCopy,
-} from "@mui/icons-material";
 
-// Footer Container
 const FooterContainer = styled.footer`
   width: 100%;
-  padding: 3rem 1rem 2rem 1rem;
-  background-color: ${({ theme }) => theme.bg};
+  padding: 40px 16px 28px;
+  background: rgba(9, 9, 23, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   justify-content: center;
-  align-items: center;
   position: relative;
   z-index: 10;
+  box-sizing: border-box;
 `;
 
-// Footer Content Wrapper
 const FooterWrapper = styled.div`
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
+`;
+
+const TopRow = styled.div`
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  color: ${({ theme }) => theme.text_primary};
-  text-align: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    text-align: center;
+  }
 `;
 
-// Logo / Name
-const Logo = styled.h2`
+const BrandGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @media (max-width: 900px) {
+    justify-content: center;
+  }
+`;
+
+const BrandMark = styled.div`
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #854ce6, #22d3ee);
+  box-shadow: 0 6px 18px rgba(133, 76, 230, 0.3);
+  flex-shrink: 0;
+`;
+
+const BrandMeta = styled.div`
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  @media (max-width: 900px) {
+    text-align: left;
+  }
+`;
+
+const BrandName = styled.span`
+  font-size: 15px;
   font-weight: 700;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.text_primary};
 `;
 
-// Navigation Links
+const BrandRole = styled.span`
+  font-size: 12px;
+  color: ${({ theme }) => theme.text_secondary};
+`;
+
 const Nav = styled.nav`
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 20px;
   justify-content: center;
-  margin: 1rem 0;
 
-  @media (max-width: 480px) {
-    gap: 1rem;
+  @media (max-width: 640px) {
+    gap: 14px;
   }
 `;
 
 const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.text_secondary};
   text-decoration: none;
-  font-size: 1rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
-// Social Icons Container
-const SocialMediaIcons = styled.div`
-  display: flex;
-  gap: 1.5rem;
-  margin: 1rem 0;
-`;
-
-const SocialMediaIcon = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 1.5rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
-// Copyright
-const Copyright = styled.p`
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.soft2};
-  margin-top: 1rem;
-`;
-
-// Email Container
-const EmailContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-`;
-
-const EmailLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  text-decoration: none;
-  font-size: 1.1rem;
+  font-size: 13.5px;
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   transition: color 0.2s ease;
 
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: #22d3ee;
   }
 `;
 
-const CopyButton = styled.button`
-  background: none;
-  border: none;
-  color: ${({ theme }) => theme.text_primary};
-  cursor: pointer;
+const ActionsGroup = styled.div`
   display: flex;
   align-items: center;
-  padding: 0.25rem;
-  border-radius: 4px;
-  transition: all 0.2s ease;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+`;
+
+const CopyEmailPill = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(17, 25, 40, 0.85);
+  border: 1px solid
+    ${({ $copied }) =>
+      $copied ? "rgba(34, 211, 238, 0.65)" : "rgba(255, 255, 255, 0.12)"};
+  color: ${({ $copied, theme }) => ($copied ? "#22d3ee" : theme.text_primary)};
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    color: ${({ theme }) => theme.primary};
-    background: ${({ theme }) => theme.primary + 20};
+    border-color: rgba(167, 119, 227, 0.6);
+    transform: translateY(-1px);
   }
 `;
 
-const Tooltip = styled.div`
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.5rem;
-  background: ${({ theme }) => theme.primary};
-  color: white;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  margin-bottom: 0.5rem;
-  white-space: nowrap;
+const IconButton = styled.a`
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 25, 40, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: ${({ theme }) => theme.text_primary};
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: ${({ theme }) => theme.primary} transparent transparent transparent;
+  &:hover {
+    border-color: rgba(34, 211, 238, 0.6);
+    color: #22d3ee;
+    transform: translateY(-2px);
   }
 `;
 
-const CopyButtonContainer = styled.div`
-  position: relative;
-  display: inline-block;
+const BottomRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  color: rgba(177, 178, 179, 0.7);
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    text-align: center;
+  }
+`;
+
+const MonoNote = styled.span`
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(177, 178, 179, 0.65);
 `;
 
 const Footer = () => {
@@ -168,90 +192,76 @@ const Footer = () => {
     "Certifications",
     "Contact",
   ];
-  const socialItems = [
-    { icon: <GitHub />, link: Bio.github, label: "GitHub" },
-    { icon: <LinkedIn />, link: Bio.linkedin, label: "LinkedIn" },
-    { icon: <Email />, link: `mailto:${Bio.email}`, label: "Email" },
-  ];
 
-  const [copiedField, setCopiedField] = useState(null);
+  const [copied, setCopied] = useState(false);
 
-  const copyToClipboard = (value, field) => {
-    navigator.clipboard.writeText(value);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(Bio.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
-
-  const contactMethods = [
-    {
-      key: "email",
-      value: Bio.email,
-      href: `mailto:${Bio.email}`,
-      icon: <Email />,
-      label: "Copy email",
-      copiedText: "Email copied to clipboard!",
-    },
-    {
-      key: "phone",
-      value: Bio.phone,
-      href: `tel:${Bio.phone.replace(/\s+/g, "")}`,
-      icon: <Phone />,
-      label: "Copy phone number",
-      copiedText: "Phone number copied to clipboard!",
-    },
-  ];
 
   return (
     <FooterContainer>
       <FooterWrapper>
-        <h1>Contact Me</h1>
-        <Logo>Halimunnisa Shaik</Logo>
+        <TopRow>
+          <BrandGroup>
+            <BrandMark aria-hidden="true">HS</BrandMark>
+            <BrandMeta>
+              <BrandName>{Bio.name}</BrandName>
+              <BrandRole>MERN Stack Developer</BrandRole>
+            </BrandMeta>
+          </BrandGroup>
 
-        {contactMethods.map((item) => (
-          <EmailContainer key={item.key}>
-            <EmailLink href={item.href}>
-              {item.icon}
-              {item.value}
-            </EmailLink>
-            <CopyButtonContainer>
-              <CopyButton
-                onClick={() => copyToClipboard(item.value, item.key)}
-                aria-label={item.label}
-              >
-                <ContentCopy fontSize="small" />
-              </CopyButton>
-              {copiedField === item.key && (
-                <Tooltip>{item.copiedText}</Tooltip>
-              )}
-            </CopyButtonContainer>
-          </EmailContainer>
-        ))}
+          <Nav aria-label="Footer navigation">
+            {navItems.map((item) => (
+              <NavLink key={item} href={`#${item}`}>
+                {item}
+              </NavLink>
+            ))}
+          </Nav>
 
-        <Nav>
-          {navItems.map((item) => (
-            <NavLink key={item} href={`#${item}`}>
-              {item}
-            </NavLink>
-          ))}
-        </Nav>
-
-        <SocialMediaIcons>
-          {socialItems.map((item) => (
-            <SocialMediaIcon
-              key={item.label}
-              href={item.link}
-              target="_blank"
-              aria-label={item.label}
-              rel="noopener noreferrer"
+          <ActionsGroup>
+            <CopyEmailPill
+              type="button"
+              $copied={copied}
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
             >
-              {item.icon}
-            </SocialMediaIcon>
-          ))}
-        </SocialMediaIcons>
+              {copied ? <Check size={13} /> : <Copy size={13} />}
+              {copied ? "Email Copied" : "Copy Email"}
+            </CopyEmailPill>
 
-        <Copyright>
-          &copy; {new Date().getFullYear()} Halimunnisa Shaik. All rights reserved.
-        </Copyright>
+            <IconButton
+              href={Bio.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <FaGithub size={15} />
+            </IconButton>
+
+            <IconButton
+              href={Bio.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin size={15} />
+            </IconButton>
+
+            <IconButton href={`mailto:${Bio.email}`} aria-label="Email">
+              <Mail size={15} />
+            </IconButton>
+          </ActionsGroup>
+        </TopRow>
+
+        <BottomRow>
+          <span>
+            &copy; {new Date().getFullYear()} {Bio.name}. All rights reserved.
+          </span>
+          <MonoNote>HYDERABAD, INDIA · BUILT WITH REACT</MonoNote>
+        </BottomRow>
       </FooterWrapper>
     </FooterContainer>
   );
